@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-
+import Button from './components/Button.jsx';
 
 function App() {
   const [isLogin, setIsLogin] = useState(true);
@@ -76,7 +76,9 @@ function App() {
     setLoading(true);
 
     try {
-      const endpoint = isLogin ? '/api/v1/auth/login' : '/api/v1/auth/register';
+      const endpoint = isLogin
+        ? '/api/v1/auth/login'
+        : '/api/v1/auth/register';
 
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -125,7 +127,9 @@ function App() {
             justifyContent: 'center',
             fontSize: '25px',
             fontWeight: 'bold'
-          }}>W</div>
+          }}>
+            W
+          </div>
 
           <h2 style={{ color: '#111827', marginBottom: '8px' }}>
             {isLogin ? 'Welcome Back!' : 'Create Your Account'}
@@ -145,27 +149,45 @@ function App() {
           borderRadius: '10px',
           marginBottom: '25px'
         }}>
-          <button type="button" onClick={() => {
-            setIsLogin(true);
-            setMessage('');
-          }} style={{
-            flex: 1, padding: '11px', border: 'none',
-            borderRadius: '8px', cursor: 'pointer',
-            background: isLogin ? '#fff' : 'transparent',
-            color: isLogin ? '#4f46e5' : '#6b7280',
-            fontWeight: 'bold'
-          }}>Login</button>
+          <button
+            type="button"
+            onClick={() => {
+              setIsLogin(true);
+              setMessage('');
+            }}
+            style={{
+              flex: 1,
+              padding: '11px',
+              border: 'none',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              background: isLogin ? '#fff' : 'transparent',
+              color: isLogin ? '#4f46e5' : '#6b7280',
+              fontWeight: 'bold'
+            }}
+          >
+            Login
+          </button>
 
-          <button type="button" onClick={() => {
-            setIsLogin(false);
-            setMessage('');
-          }} style={{
-            flex: 1, padding: '11px', border: 'none',
-            borderRadius: '8px', cursor: 'pointer',
-            background: !isLogin ? '#fff' : 'transparent',
-            color: !isLogin ? '#4f46e5' : '#6b7280',
-            fontWeight: 'bold'
-          }}>Sign Up</button>
+          <button
+            type="button"
+            onClick={() => {
+              setIsLogin(false);
+              setMessage('');
+            }}
+            style={{
+              flex: 1,
+              padding: '11px',
+              border: 'none',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              background: !isLogin ? '#fff' : 'transparent',
+              color: !isLogin ? '#4f46e5' : '#6b7280',
+              fontWeight: 'bold'
+            }}
+          >
+            Sign Up
+          </button>
         </div>
 
         <form onSubmit={handleSubmit}>
@@ -208,26 +230,36 @@ function App() {
               <span style={{
                 color: '#4f46e5',
                 fontSize: '13px'
-              }}>Forgot Password?</span>
+              }}>
+                Forgot Password?
+              </span>
             </div>
           )}
 
-          <button type="submit" disabled={loading} style={{
-            ...styles.primary,
-            opacity: loading ? 0.7 : 1
-          }}>
+          <Button
+            type="submit"
+            disabled={loading}
+            style={{
+              ...styles.primary,
+              opacity: loading ? 0.7 : 1
+            }}
+          >
             {loading
               ? 'Please wait...'
-              : isLogin ? 'Login to Account' : 'Create Account'}
-          </button>
+              : isLogin
+                ? 'Login to Account'
+                : 'Create Account'}
+          </Button>
         </form>
 
         {message && (
           <p style={{
             textAlign: 'center',
-            color: message.toLowerCase().includes('successful') ||
+            color:
+              message.toLowerCase().includes('successful') ||
               message.toLowerCase().includes('created')
-              ? '#15803d' : '#dc2626',
+                ? '#15803d'
+                : '#dc2626',
             fontSize: '13px',
             marginTop: '15px'
           }}>
@@ -236,34 +268,58 @@ function App() {
         )}
 
         <div style={{
-          display: 'flex', alignItems: 'center',
-          gap: '12px', margin: '23px 0',
-          color: '#9ca3af', fontSize: '12px'
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px',
+          margin: '23px 0',
+          color: '#9ca3af',
+          fontSize: '12px'
         }}>
-          <div style={{ flex: 1, height: '1px', background: '#e5e7eb' }} />
+          <div style={{
+            flex: 1,
+            height: '1px',
+            background: '#e5e7eb'
+          }} />
           OR CONTINUE WITH
-          <div style={{ flex: 1, height: '1px', background: '#e5e7eb' }} />
+          <div style={{
+            flex: 1,
+            height: '1px',
+            background: '#e5e7eb'
+          }} />
         </div>
 
-        <button type="button" style={{
-          width: '100%', padding: '13px',
-          background: '#fff', border: '1px solid #dce1eb',
-          borderRadius: '9px', fontSize: '14px',
-          fontWeight: '600', cursor: 'pointer',
-          display: 'flex', alignItems: 'center',
-          justifyContent: 'center', gap: '12px'
-        }}>
+        <button
+          type="button"
+          style={{
+            width: '100%',
+            padding: '13px',
+            background: '#fff',
+            border: '1px solid #dce1eb',
+            borderRadius: '9px',
+            fontSize: '14px',
+            fontWeight: '600',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '12px'
+          }}
+        >
           <span style={{
             fontWeight: 'bold',
             fontSize: '19px',
             color: '#4285F4'
-          }}>G</span>
+          }}>
+            G
+          </span>
           Continue with Google
         </button>
 
         <p style={{
-          textAlign: 'center', color: '#9ca3af',
-          fontSize: '12px', marginTop: '25px'
+          textAlign: 'center',
+          color: '#9ca3af',
+          fontSize: '12px',
+          marginTop: '25px'
         }}>
           By continuing, you agree to our Terms & Privacy Policy.
         </p>
