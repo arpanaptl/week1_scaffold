@@ -89,11 +89,8 @@ function App() {
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
-      setMessage(
-        isLogin
-          ? 'Login successful! Welcome back.'
-          : 'Account created successfully!'
-      );
+    window.location.href =
+  data.user.role === 'admin' ? '/admin' : '/customer';
     } catch (error) {
       setMessage(error.message || 'Unable to connect to server.');
     } finally {
