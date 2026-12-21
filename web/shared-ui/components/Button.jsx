@@ -1,0 +1,1 @@
+export function Button({ children, className = '', ...props }) { return <button {...props} className={`rounded-lg bg-brand-500 px-4 py-2.5 font-semibold text-white hover:bg-brand-600 disabled:opacity-50 ${className}`}>{children}</button>; }

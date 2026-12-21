@@ -1,0 +1,1 @@
+export function Input({ label, ...props }) { return <label className="block text-sm font-medium text-slate-700">{label}<input {...props} className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-blue-100" /></label>; }
